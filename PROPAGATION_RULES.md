@@ -192,8 +192,10 @@ grep -c "_seg808Data\|renderEvolucion\|takeSnapshot\|desglosarLineaCSV" \
 
 Las 9 apps tienen en su Fase 2 una tarjeta "Requisitos Legales" (patron igual a
 "Analisis de Riesgos") que enlaza a Legislacion Monitor filtrado por marco:
-`http://192.168.3.168:8080/legislacion?marco=<MARCO>` (constante editable
+`http://PC-3.local:8080/legislacion?marco=<MARCO>` (constante editable
 `LEGISLACION_MONITOR_BASE` al inicio del archivo de fase 2 de cada app).
+Se usa el nombre Bonjour `PC-3.local` (no IP fija) para resistir cambios de IP;
+el servidor central corre en PC-3 (debe estar encendido con la app arrancada).
 
 | App | Marco (`?marco=`) | Archivo | Patron del render |
 |---|---|---|---|
