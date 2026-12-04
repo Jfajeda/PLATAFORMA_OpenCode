@@ -188,6 +188,32 @@ grep -c "_seg808Data\|renderEvolucion\|takeSnapshot\|desglosarLineaCSV" \
 
 ---
 
+## Enlace a Legislacion Monitor — tarjeta "Requisitos Legales" (2026-12-04)
+
+Las 9 apps tienen en su Fase 2 una tarjeta "Requisitos Legales" (patron igual a
+"Analisis de Riesgos") que enlaza a Legislacion Monitor filtrado por marco:
+`http://192.168.3.168:8080/legislacion?marco=<MARCO>` (constante editable
+`LEGISLACION_MONITOR_BASE` al inicio del archivo de fase 2 de cada app).
+
+| App | Marco (`?marco=`) | Archivo | Patron del render |
+|---|---|---|---|
+| ISO27001-SGSI | ISO27001 | phase2-consulting.js (BASE) | `_renderLegislationLink()` template literal |
+| RGPD-LOPD-GDD | RGPD | phase2-consulting.js | idem (patch, no sed: la URL difiere) |
+| ISO27701-SGP | ISO27701 | phase2-consulting.js | idem |
+| ISO42001-SGIA | ISO42001 | phase2-consulting.js | idem |
+| ENS-RD311-2022 | ENS | phase2-consulting.js (TIPO C) | idem, insertado con patch quirurgico |
+| ISO9001-SGQ_2015 | ISO9001 | phase2-implementation.js (TIPO D) | concatenacion `h += ...` |
+| ISO14001-SGMA_2015 | ISO14001 | phase2-implementation.js (TIPO D) | concatenacion |
+| ISO14001-SGMA_2026_NEW | ISO14001 | phase2-implementation.js (TIPO D) | concatenacion |
+| TISAX | TISAX | phase2-isms.js (TIPO D) | template literal en render() |
+
+- i18n: claves `phase2.legalRequirements` / `legalRequirementsDesc` / `legalRequirementsBtn`
+  en `js/i18n-embedded.js` (es/ca/en) y `lang/{es,ca,en}.json` de cada app.
+- Al propagar un futuro fix de `phase2-consulting.js`, mantener esta tarjeta.
+- Requiere Legislacion Monitor sirviendo en LAN (0.0.0.0:8080) en el equipo servidor.
+
+---
+
 ## Reglas de mantenimiento de este archivo
 
 Actualizar `PROPAGATION_RULES.md` cuando:
